@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin SQL Console</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #222;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .sidebar {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .sidebar h3 {
+            margin-top: 0;
+            color: #222;
+        }
+
+        .table-item {
+            display: block;
+            padding: 12px;
+            margin-bottom: 8px;
+            background: #f1f2f6;
+            color: #333;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .table-item:hover {
+            background: #222;
+            color: white;
+        }
+
+        .table-count {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .editor {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 15px;
+            font-family: Consolas, monospace;
+            font-size: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            resize: vertical;
+        }
+
+        button {
+            background: #222;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        .message {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            margin-top: 20px;
+            border-radius: 6px;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            margin-top: 20px;
+            border-radius: 6px;
+        }
+
+        .results {
+            background: white;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #222;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #222;
+            text-decoration: none;
+        }
+
+        .examples {
+            margin-top: 20px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        code {
+            display: block;
+            background: #eee;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 750px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Admin SQL Console</h1>
+
+    <p>Execute SQL queries directly on your Event Ticket Booking database.</p>
+
+    <div class="main-layout">
+
+        <!-- DATABASE SIDEBAR -->
+
+        <div class="sidebar">
+
+            <h3>Database Tables</h3>
+
+            <input
+    type="text"
+    id="tableSearch"
+    placeholder="Search tables..."
+    onkeyup="searchTables()"
+    style="width: 100%; padding: 10px; margin-bottom: 15px;
+           border: 1px solid #ccc; border-radius: 6px;">
+
+            <div class="table-count">
+                {{ tables|length }} tables available
+            </div>
+
+            {% for table in tables %}
+
+    <details class="table-item">
+
+        <summary>{{ table }}</summary>
+
+        <div style="padding: 10px 5px 0 15px;">
+
+            <button
+                type="button"
+                onclick="insertQuery('SELECT * FROM {{ table }};')"
+                style="margin: 0 0 10px 0; padding: 7px 12px;">
+
+                SELECT *
+
+            </button>
+
+            <strong style="font-size: 13px;">Columns:</strong>
+
+            {% for column in table_columns[table] %}
+
+                <div
+    onclick="insertQuery('{{ column }}')"
+    style="padding: 7px;
+           font-size: 13px;
+           color: #555;
+           cursor: pointer;
+           border-radius: 4px;"
+    onmouseover="this.style.background='#eee'"
+    onmouseout="this.style.background='transparent'">
+
+    {{ column }}
+
+</div>
+
+            {% endfor %}
+
+        </div>
+
+    </details>
+
+{% endfor %}
+
+        </div>
+
+
+        <!-- SQL EDITOR -->
+
+        <div>
+
+            <div class="editor">
+
+                <h3>SQL Query Editor</h3>
+
+                <form method="POST">
+
+                    <textarea
+                        id="queryEditor"
+                        name="query"
+                        placeholder="Write your SQL query here..."
+                        required>{{ query }}</textarea>
+
+                    <br>
+
+                    <button type="submit">Run Query</button>
+
+                </form>
+
+                <div class="examples">
+
+                    <h3>Example Queries</h3>
+
+                    <code>SELECT * FROM EVENT;</code>
+
+                    <code>SELECT * FROM TICKET;</code>
+
+                    <code>SELECT * FROM VENUE;</code>
+
+                    <code>SELECT * FROM BOOKING;</code>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {% if message %}
+
+        <div class="message">
+
+            {{ message }}
+
+            {% if affected_rows is not none %}
+                <br>
+                Rows affected: {{ affected_rows }}
+            {% endif %}
+
+            {% if result %}
+                <br>
+                Rows returned: {{ result|length }}
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+
+    {% if error %}
+
+        <div class="error">
+            Error: {{ error }}
+        </div>
+
+    {% endif %}
+
+
+    {% if result %}
+
+        <div class="results">
+
+            <h2>Query Results</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        {% for column in columns %}
+                            <th>{{ column }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for row in result %}
+
+                        <tr>
+
+                            {% for column in columns %}
+
+                                <td>{{ row[column] }}</td>
+
+                            {% endfor %}
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% endif %}
+
+
+    <a href="/admin/dashboard" class="back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+
+<script>
+
+    function insertQuery(query) {
+
+
+        document.getElementById("queryEditor").value = query;
+
+    }
+    function searchTables() {
+
+    let input = document.getElementById("tableSearch").value.toLowerCase();
+
+    let tables = document.querySelectorAll(".sidebar details");
+
+    tables.forEach(function(table) {
+
+        let name = table.querySelector("summary").innerText.toLowerCase();
+
+        if (name.includes(input)) {
+            table.style.display = "block";
+        } else {
+            table.style.display = "none";
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

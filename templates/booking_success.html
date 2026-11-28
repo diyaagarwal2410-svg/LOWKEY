@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Successful | LOWKEY</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #101014;
+            color: white;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 35px;
+            background: #1b1b23;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .check {
+            font-size: 55px;
+            color: #a78bfa;
+        }
+
+        h1 {
+            color: #a78bfa;
+        }
+
+        .details {
+            text-align: left;
+            background: #272731;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 25px;
+            line-height: 1.9;
+        }
+
+        .details span {
+            color: #aaa;
+        }
+
+        a {
+            display: block;
+            background: #8b5cf6;
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="check">✓</div>
+
+        <h1>Booking Created!</h1>
+
+        <p style="color:#aaa;">
+            Your booking has been recorded successfully.
+        </p>
+
+        <div class="details">
+
+            <strong>Booking ID:</strong>
+            #{{ booking.booking_id }} <br>
+
+            <strong>Customer:</strong>
+            {{ booking.customer_name }} <br>
+
+            <strong>Event:</strong>
+            {{ booking.event_name }} <br>
+
+            <strong>Date:</strong>
+            {{ booking.event_date }} <br>
+
+            <strong>Time:</strong>
+            {{ booking.event_time }} <br>
+
+            <strong>Venue:</strong>
+            {{ booking.venue_name }}, {{ booking.city }} <br>
+
+            <strong>Ticket:</strong>
+            {{ booking.ticket_type }} <br>
+
+            <strong>Quantity:</strong>
+            {{ booking.quantity }} <br>
+
+            <strong>Total Amount:</strong>
+            ₹{{ booking.amount }} <br>
+
+            <strong>Booking Status:</strong>
+            {{ booking.booking_status }} <br>
+
+            <strong>Payment Status:</strong>
+            {{ booking.payment_status }}
+
+        </div>
+
+        <a href="{{ url_for('home') }}">
+            Explore More Events
+        </a>
+
+    </div>
+
+</body>
+</html>

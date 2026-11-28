@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LOWKEY TEST</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="{{ url_for('home') }}" class="brand">
+                <span class="brand-icon">L</span>
+                <span>LOWKEY<span class="brand-dot">.</span></span>
+            </a>
+
+            <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="#events">Explore Events</a>
+    <a href="#about">About</a>
+    <a href="/admin/login">Admin</a>
+</div>
+
+            <a href="#events" class="nav-button">
+                Explore Now <span>↗</span>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-glow glow-one"></div>
+        <div class="hero-glow glow-two"></div>
+
+        <div class="hero-container">
+
+            <div class="hero-content">
+
+                <div class="hero-label">
+                    <span class="live-dot"></span>
+                    YOUR NEXT EXPERIENCE STARTS HERE
+                </div>
+
+                <h1>
+                    Find your <span>vibe.</span><br>
+                    Book your <span>moment.</span>
+                </h1>
+
+                <p class="hero-description">
+                    From unforgettable concerts to exciting workshops,
+                    discover experiences worth stepping out for.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#events" class="primary-button">
+                        Explore Events <span>↗</span>
+                    </a>
+
+                    <a href="#about" class="secondary-button">
+                        Discover LOWKEY
+                    </a>
+
+                </div>
+
+                <div class="hero-note">
+                    <span>✦</span>
+                    Discover. Connect. Experience.
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="visual-card main-visual">
+
+                    <div class="visual-top">
+                        <span class="visual-tag">THE EXPERIENCE</span>
+                        <span class="visual-star">✦</span>
+                    </div>
+
+                    <div class="visual-art">
+
+                        <div class="art-circle circle-one"></div>
+                        <div class="art-circle circle-two"></div>
+                        <div class="art-circle circle-three"></div>
+
+                        <div class="art-text">
+                            <span>MAKE</span>
+                            <strong>MEMORIES.</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="visual-bottom">
+                        <span>GOOD TIMES ARE WAITING.</span>
+                        <span>LOWKEY © 2026</span>
+                    </div>
+
+                </div>
+
+                <div class="floating-card floating-one">
+                    <span class="floating-icon">♫</span>
+                    <div>
+                        <strong>Live Music</strong>
+                        <small>Feel every beat</small>
+                    </div>
+                </div>
+
+                <div class="floating-card floating-two">
+                    <span class="floating-icon">✦</span>
+                    <div>
+                        <strong>New Experiences</strong>
+                        <small>Explore something new</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-bottom">
+            <span>SCROLL TO EXPLORE</span>
+            <span class="scroll-line"></span>
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORY STRIP -->
+
+    <section class="category-section">
+
+        <div class="container">
+
+            <div class="category-heading">
+                <span>EXPLORE YOUR INTERESTS</span>
+                <p>Something for every mood.</p>
+            </div>
+
+            <div class="category-list">
+
+                <a href="#events" class="category-pill">
+                    <span>♫</span> Music
+                </a>
+
+                <a href="#events" class="category-pill">
+                    <span>◈</span> Workshops
+                </a>
+
+                <a href="#events" class="category-pill">
+                    <span>✦</span> Entertainment
+                </a>
+
+                <a href="#events" class="category-pill">
+                    <span>⌘</span> Technology
+                </a>
+
+                <a href="#events" class="category-pill">
+                    <span>♡</span> Lifestyle
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SEARCH SECTION -->
+
+    <section class="search-section" id="events">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">FIND YOUR NEXT PLAN</span>
+
+                    <h2>What's happening?</h2>
+
+                    <p>Search for experiences you don't want to miss.</p>
+                </div>
+
+                <div class="heading-decoration">✳</div>
+
+            </div>
+
+
+            <div class="search-panel">
+
+                <form method="GET" action="{{ url_for('home') }}">
+
+                    <div class="search-main">
+
+                        <span class="search-symbol">⌕</span>
+
+                        <input
+                            type="text"
+                            name="search"
+                            placeholder="Search concerts, workshops, events..."
+                            value="{{ search }}"
+                            autocomplete="off">
+
+                    </div>
+
+
+                    <div class="filter-row">
+
+                        <div class="filter-item">
+
+                            <label>LOCATION</label>
+
+                            <input
+                                type="text"
+                                name="venue"
+                                placeholder="Venue or city"
+                                value="{{ venue }}">
+
+                        </div>
+
+
+                        <div class="filter-item">
+
+                            <label>DATE</label>
+
+                            <input
+                                type="date"
+                                name="date"
+                                value="{{ date }}">
+
+                        </div>
+
+
+                        <div class="filter-item">
+
+                            <label>CATEGORY</label>
+
+                            <select name="category">
+
+                                <option value="">All categories</option>
+
+                                {% for cat in categories %}
+
+                                    <option
+                                        value="{{ cat.category }}"
+                                        {% if selected_category == cat.category %}selected{% endif %}>
+
+                                        {{ cat.category }}
+
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="search-footer">
+
+                        <label class="upcoming-option">
+
+                            <input
+                                type="checkbox"
+                                name="upcoming"
+                                value="1"
+                                {% if upcoming == '1' %}checked{% endif %}>
+
+                            <span class="custom-check"></span>
+
+                            Show upcoming events only
+
+                        </label>
+
+
+                        <div class="search-buttons">
+
+                            <a href="{{ url_for('home') }}" class="clear-button">
+                                Clear
+                            </a>
+
+                            <button type="submit" class="search-button">
+                                Search Events ↗
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EVENTS SECTION -->
+
+    <section class="events-section">
+
+        <div class="container">
+
+            <div class="section-heading event-heading">
+
+                <div>
+
+                    <span class="section-label">CURATED FOR YOU</span>
+
+                    <h2>Explore <span>events.</span></h2>
+
+                    <p>Find something exciting happening around you.</p>
+
+                </div>
+
+                <div class="event-count">
+
+                    <span>DISCOVER MORE</span>
+                    <strong>{{ events|length }}</strong>
+                    <small>Events available</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="events-grid">
+
+                {% if events %}
+
+                    {% for event in events %}
+
+                        <article class="event-card">
+
+                            <div class="event-art">
+
+                                <div class="event-art-circle"></div>
+
+                                <span class="event-art-label">
+                                    LOWKEY EXPERIENCE
+                                </span>
+
+                                <div class="event-art-content">
+
+                                    <span>✦</span>
+
+                                    <h3>
+                                        {{ event.category or 'EVENT' }}
+                                    </h3>
+
+                                </div>
+
+                                <span class="event-number">
+                                    0{{ loop.index }}
+                                </span>
+
+                            </div>
+
+
+                            <div class="event-content">
+
+                                <div class="event-category">
+                                    {{ event.category or 'General' }}
+                                </div>
+
+                                <h3 class="event-title">
+                                    {{ event.name }}
+                                </h3>
+
+
+                                <div class="event-information">
+
+                                    <p>
+                                        <span>⌖</span>
+                                        {{ event.venue_name or 'Venue not specified' }}
+                                    </p>
+
+                                    <p>
+                                        <span>◉</span>
+                                        {{ event.city or 'City not specified' }}
+                                    </p>
+
+                                    <p>
+                                        <span>▦</span>
+                                        {{ event.date.strftime('%d %B %Y') if event.date else 'Date not specified' }}
+                                    </p>
+
+                                    <p>
+                                        <span>◷</span>
+                                        {{ event.time or 'Time not specified' }}
+                                    </p>
+
+                                </div>
+
+
+                                <div class="event-bottom">
+
+                                    <div class="price-area">
+
+                                        <small>STARTING FROM</small>
+
+                                        <strong>
+
+                                            {% if event.price is not none %}
+
+                                                ₹{{ event.price }}
+
+                                            {% else %}
+
+                                                Price unavailable
+
+                                            {% endif %}
+
+                                        </strong>
+
+                                    </div>
+
+
+                                    <a href="{{ url_for('book_event', event_id=event.event_id) }}"
+                                       class="book-button">
+
+                                        Book <span>↗</span>
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <span>✧</span>
+
+                        <h3>No events found</h3>
+
+                        <p>Try changing your filters or search for something else.</p>
+
+                        <a href="{{ url_for('home') }}">View all events ↗</a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about-section" id="about">
+
+        <div class="container">
+
+            <div class="about-card">
+
+                <div class="about-content">
+
+                    <span class="section-label">A LITTLE ABOUT US</span>
+
+                    <h2>
+                        Life happens<br>
+                        <span>outside the scroll.</span>
+                    </h2>
+
+                    <p>
+                        LOWKEY brings events and experiences together
+                        in one place. Discover what's happening,
+                        find your people and make memories that last.
+                    </p>
+
+                    <a href="#events" class="primary-button">
+                        Find Your Next Event ↗
+                    </a>
+
+                </div>
+
+                <div class="about-decoration">
+
+                    <div class="about-circle">
+                        <span>LOWKEY</span>
+                        <strong>✳</strong>
+                        <small>LIVE THE MOMENT</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div>
+
+                    <a href="{{ url_for('home') }}" class="brand footer-brand">
+
+                        <span class="brand-icon">L</span>
+
+                        <span>LOWKEY<span class="brand-dot">.</span></span>
+
+                    </a>
+
+                    <p>Find your vibe. Book your moment.</p>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <a href="{{ url_for('home') }}">Home</a>
+
+                    <a href="#events">Explore Events</a>
+
+                    <a href="#about">About</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <span>© 2026 LOWKEY. All rights reserved.</span>
+
+                <span>MADE FOR THE MOMENTS THAT MATTER. ✦</span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>
